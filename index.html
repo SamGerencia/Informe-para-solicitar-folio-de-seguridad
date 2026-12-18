@@ -57,11 +57,11 @@ tailwind.config = { theme: { extend: { colors: {
 <script>
   (function(){
     var av = document.getElementById('aviso-app');
-    if (false) { av.remove(); return; }
+    if (new URLSearchParams(location.search).has('directo')) { av.remove(); return; }
     document.body.style.overflow = 'hidden';
     document.getElementById('aviso-si').onclick = function(){ av.remove(); document.body.style.overflow = ''; };
-    document.getElementById('aviso-no').onclick = function(){ location.href = 'https://samgerencia.github.io/Informe-de-Accidente/'; };
-    document.getElementById('aviso-pre').onclick = function(){ location.href = 'https://samgerencia.github.io/Reporte-Preliminar-de-Accidente/'; };
+    document.getElementById('aviso-no').onclick = function(){ location.href = 'https://samgerencia.github.io/Informe-de-Accidente/?directo=1'; };
+    document.getElementById('aviso-pre').onclick = function(){ location.href = 'https://samgerencia.github.io/Reporte-Preliminar-de-Accidente/?directo=1'; };
   })();
 </script>
 
