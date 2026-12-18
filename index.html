@@ -51,6 +51,7 @@ tailwind.config = { theme: { extend: { colors: {
     <p style="margin:0 0 14px;font-size:22px;font-weight:700;line-height:1.25">INFORME PARA FOLIO DE SEGURIDAD?</p>
     <button type="button" id="aviso-si" style="background:#fff;color:#0C447C;border:none">Sí, continuar</button>
     <button type="button" id="aviso-no" style="background:transparent;color:#fff;border:1.5px solid #fff">No, llévame a informe de accidente</button>
+    <button type="button" id="aviso-pre" style="background:transparent;color:#fff;border:1.5px solid #fff">No, llévame a Reporte Preliminar</button>
   </div>
 </div>
 <script>
@@ -60,6 +61,7 @@ tailwind.config = { theme: { extend: { colors: {
     document.body.style.overflow = 'hidden';
     document.getElementById('aviso-si').onclick = function(){ av.remove(); document.body.style.overflow = ''; };
     document.getElementById('aviso-no').onclick = function(){ location.href = 'https://samgerencia.github.io/Informe-de-Accidente/'; };
+    document.getElementById('aviso-pre').onclick = function(){ location.href = 'https://samgerencia.github.io/Reporte-Preliminar-de-Accidente/'; };
   })();
 </script>
 
