@@ -34,6 +34,30 @@ tailwind.config = { theme: { extend: { colors: {
   .scroll-thin::-webkit-scrollbar { width: 6px; } .scroll-thin::-webkit-scrollbar-thumb { background:#a9dbe3; border-radius: 6px; }
   input[type=number]::-webkit-inner-spin-button { opacity: 1; }
 </style>
+<!-- BLOQUEO-SV -->
+<script>
+(function(){
+  var FLAG="https://samgerencia.github.io/Informe-de-Accidente/estado.json";
+  var APP="seguridad";
+  function pantalla(){
+    var st=document.createElement('style');
+    st.textContent='@keyframes svp{0%,100%{border-color:#A32D2D}50%{border-color:#F09595}}@keyframes svt{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}#sv-bloqueo .bx{animation:svp 1.4s ease-in-out infinite}#sv-bloqueo .ic{animation:svt 1.4s ease-in-out infinite}';
+    document.head.appendChild(st);
+    var html='<div id="sv-bloqueo" style="position:fixed;inset:0;z-index:2147483647;background:#000;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box">'
+    +'<div class="bx" style="max-width:360px;width:100%;box-sizing:border-box;border:3px solid #A32D2D;border-radius:26px;padding:40px 24px">'
+    +'<div class="ic" style="width:120px;height:120px;margin:0 auto 24px;border-radius:50%;background:#3d0000;border:2px solid #790000;display:flex;align-items:center;justify-content:center">'
+    +'<svg viewBox="0 0 100 100" width="76" height="76"><circle cx="50" cy="50" r="40" fill="none" stroke="#FF4D4D" stroke-width="9"></circle><line x1="24" y1="24" x2="76" y2="76" stroke="#FF4D4D" stroke-width="9"></line></svg></div>'
+    +'<p style="font-size:24px;font-weight:600;color:#FF4D4D;letter-spacing:1.5px;margin:0 0 8px;line-height:1.15">SISTEMA<br>BLOQUEADO</p>'
+    +'<div style="width:60px;height:3px;background:#A32D2D;margin:14px auto 18px"></div>'
+    +'<p style="font-size:14px;font-weight:600;color:#F09595;letter-spacing:.5px;margin:0 0 6px">ACCESO DENEGADO</p>'
+    +'<p style="font-size:12px;color:#B3B3B3;line-height:1.6;margin:0">Esta aplicación fue deshabilitada y ya no está en operación.</p>'
+    +'</div></div>';
+    var d=document.createElement('div'); d.innerHTML=html; document.documentElement.appendChild(d.firstChild);
+    document.title='Acceso denegado';
+  }
+  try{ fetch(FLAG+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){ if(d && (d.bloqueado===true || (d.apps && d.apps[APP]===true))) pantalla(); }).catch(function(){}); }catch(e){}
+})();
+</script>
 </head>
 <body class="bg-white min-h-screen">
 <!-- Aviso de confirmación al abrir -->
